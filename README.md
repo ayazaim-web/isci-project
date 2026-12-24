@@ -46,7 +46,7 @@ flowchart TD
     ML -->|anomalie| LLM[Ollama<br/>Explication]
 ```
 
-Les liens en pointillés indiquent les intégrations à finaliser ou à confirmer.
+
 
 ## Technologies
 
