@@ -70,7 +70,7 @@ ISCI/
 ├── k8s/                  # Manifestes Kubernetes
 ├── terraform/            # Infrastructure as Code
 ├── ansible/              # Playbooks de configuration
-├── monitoring/           # Configuration Prometheus et Grafana
+├── security/           # Configuration Prometheus et Grafana
 ├── ai/                   # Collecte, entraînement et prédiction
 ├── docs/screenshots/     # Captures d'écran
 ├── .github/workflows/    # Pipeline CI
@@ -88,123 +88,9 @@ ISCI/
 - Python 3 et Git
 - Wazuh sur une VM dédiée (référence : 4 vCPU, 8 Go de RAM)
 
-### 1. Lancer avec Docker Compose
-
-Remplacez `URL_DU_DEPOT` par l'adresse du dépôt.
-
-```bash
-git clone URL_DU_DEPOT isci
-cd isci
-echo "DB_PASSWORD=votre_mot_de_passe" > .env
-sudo docker compose up -d --build
-curl http://localhost:8000/health
-```
-
-Documentation interactive de l'API : `http://ADRESSE_IP:8000/docs`
-
-### 2. Déployer sur K3s
-
-```bash
-sudo docker build -t isci-api:v1 .
-sudo docker save isci-api:v1 -o isci-api.tar
-sudo k3s ctr images import isci-api.tar
-kubectl apply -f k8s/
-kubectl get pods
-curl http://localhost:30080/health
-```
-
-### 3. Lancer les tests
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt pytest httpx
-python -m pytest
-```
-
-### 4. Lancer la détection d'anomalies
-
-Prometheus doit être démarré et le fichier `metrics.csv` doit contenir les colonnes `timestamp`, `cpu` et `memory`.
-
-```bash
-cd ai
-python3 -m venv venv
-source venv/bin/activate
-pip install pandas numpy scikit-learn matplotlib requests joblib
-python prepare_data.py
-python train_model.py
-python predict.py
-```
-
-### Accès aux interfaces
-
-| Service | Adresse |
-|---|---|
-| API (Docker) | `http://ADRESSE_IP:8000` |
-| API (K3s) | `http://ADRESSE_IP:30080` |
-| Prometheus | `http://ADRESSE_IP:9090` |
-| Grafana | `http://ADRESSE_IP:3000` |
-| Wazuh | `https://ADRESSE_IP_WAZUH` |
-
-## Démonstrations
-
-### 1. Déploiement sur Kubernetes
-
-Les Pods de l'API tournent sur K3s. Un Pod supprimé est recréé automatiquement.
-
-![Pods Kubernetes](docs/screenshots/01-kubernetes-pods.png)
-
-### 2. Pipeline CI/CD
-
-À chaque push sur `main`, les tests et les contrôles de sécurité sont lancés.
-
-![Pipeline GitHub Actions](docs/screenshots/02-pipeline-ci.png)
-
-### 3. Analyse des vulnérabilités
-
-Trivy analyse l'image Docker et liste les vulnérabilités par niveau de gravité.
-
-![Scan Trivy](docs/screenshots/03-scan-trivy.png)
-
-### 4. Détection d'un événement de sécurité
-
-Wazuh signale la modification d'un fichier surveillé.
-
-![Alerte Wazuh](docs/screenshots/04-alerte-wazuh.png)
-
-### 5. Supervision des performances
-
-Grafana affiche la montée en charge provoquée avec `stress-ng`.
-
-![Dashboard Grafana](docs/screenshots/05-dashboard-grafana.png)
-
-### 6. Détection intelligente
-
-Isolation Forest classe une mesure comme normale ou anormale, puis Ollama propose une explication.
-
-![Détection d'anomalie](docs/screenshots/06-anomalie-ia.png)
-
-## Sécurité
-
-- Les mots de passe restent hors du dépôt (`.env` et secrets Kubernetes réels exclus).
-- Les images sont analysées avec Trivy avant déploiement.
-- Wazuh centralise les logs et surveille l'intégrité des fichiers.
-
-## Limites et améliorations
-
-**Limites**
-
-- Laboratoire local sur un seul nœud K3s, sans haute disponibilité.
-- Le modèle dépend de la qualité et de la quantité des métriques collectées.
-- Les explications d'Ollama sont indicatives et ne constituent pas un diagnostic.
-
-**Améliorations possibles**
-
-- Cluster K3s à plusieurs nœuds.
-- Gestionnaire de secrets dédié.
-- Tableau de bord web centralisé.
-- Évaluation du modèle sur des données étiquetées.
-
-## Auteur
-
-**Votre nom** · [LinkedIn](URL_LINKEDIN) · [GitHub](URL_GITHUB)
+Installation : lancement avec Docker Compose (port 8000) ou déploiement sur K3s (port 30080), tests avec pytest, puis détection d'anomalies à partir de metrics.csv.
+Interfaces : API, Prometheus (9090), Grafana (3000) et Wazuh (HTTPS).
+Démonstrations : Kubernetes recrée un Pod supprimé, le pipeline CI/CD teste le code, Trivy analyse l'image, Wazuh détecte une modification de fichier, Grafana affiche la charge, et Isolation Forest avec Ollama détecte et explique les anomalies.
+Sécurité : secrets hors du dépôt, analyse des images et surveillance par Wazuh.
+Limites : un seul nœud K3s, un modèle dépendant des données et des explications d'Ollama seulement indicatives.
+Améliorations : cluster à plusieurs nœuds, gestionnaire de secrets, tableau de bord centralisé et évaluation du modèle.
