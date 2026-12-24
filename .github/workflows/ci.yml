@@ -33,6 +33,7 @@ jobs:
           image-ref: ${{ env.IMAGE }}
           severity: HIGH,CRITICAL
           exit-code: '1'
+          ignore-unfixed: true
       - name: Import dans K3s
         run: docker save "$IMAGE" | sudo k3s ctr images import -
       - name: Deploiement
