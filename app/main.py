@@ -30,3 +30,30 @@ def system_info():
         "python": platform.python_version(),
         "environment": os.getenv("APP_ENV", "development")
     }
+
+from pydantic import BaseModel
+from app.database import connect
+
+class Event(BaseModel):
+    message: str
+
+@app.post("/events")
+def add_event(event: Event):
+    with connect() as conn:
+        conn.execute("INSERT INTO events (message) VALUES (%s)", (event.message,))
+    return {"saved": event.message}
+
+@app.get("/events")
+def list_events():
+    with connect() as conn:
+        rows = conn.execute(
+            "SELECT id, message, created_at FROM events ORDER BY id DESC LIMIT 20"
+        ).fetchall()
+    return [{"id": r[0], "message": r[1], "date": r[2]} for r in rows]
+
+from pathlib import Path
+from fastapi.responses import FileResponse
+
+@app.get("/dashboard")
+def dashboard():
+    return FileResponse(Path(__file__).parent / "dashboard.html")

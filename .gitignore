@@ -26,3 +26,14 @@ __pycache__/
 .terraform/
 *.tfstate*
 *.tfvars
+
+.env
+venv/
+ai/venv/
+__pycache__/
+*.tar
+*.pkl
+*.csv
+k8s/secret.yaml
+.terraform/
+*.tfstate*
