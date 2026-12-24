@@ -1,0 +1,49 @@
+---
+- name: Deployer l'application ISCI
+  hosts: servers
+  become: true
+
+  vars:
+    projet: /home/aya/isci-project
+
+  tasks:
+    - name: Installer Docker
+      apt:
+        name:
+          - docker-ce
+          - docker-ce-cli
+          - containerd.io
+          - docker-buildx-plugin
+          - docker-compose-plugin
+        state: present
+        update_cache: yes
+
+    - name: Demarrer Docker
+      service:
+        name: docker
+        state: started
+        enabled: yes
+
+    - name: Verifier le dossier du projet
+      file:
+        path: "{{ projet }}"
+        state: directory
+
+    - name: Proteger le fichier .env
+      file:
+        path: "{{ projet }}/.env"
+        mode: "0600"
+
+    - name: Deployer l'application
+      command: docker compose up -d --build
+      args:
+        chdir: "{{ projet }}"
+
+    - name: Verifier que l'API repond
+      uri:
+        url: http://localhost:8000/docs
+        status_code: 200
+      register: resultat
+      until: resultat.status == 200
+      retries: 10
+      delay: 5

@@ -1,0 +1,16 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: isci-ingress
+spec:
+  rules:
+    - host: api.isci.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: isci-api-service
+                port:
+                  number: 8000

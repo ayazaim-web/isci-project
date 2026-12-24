@@ -1,0 +1,27 @@
+---
+- name: Configure ISCI server
+
+  hosts: servers
+
+  become: true
+
+  tasks:
+
+    - name: Update packages
+      apt:
+        update_cache: yes
+
+    - name: Install basic tools
+      apt:
+        name:
+          - curl
+          - wget
+          - git
+          - htop
+        state: present
+
+    - name: Ensure SSH is running
+      service:
+        name: ssh
+        state: started
+        enabled: yes
