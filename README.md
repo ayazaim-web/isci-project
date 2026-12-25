@@ -79,8 +79,13 @@ ISCI/
 - Wazuh sur une VM dédiée (référence : 4 vCPU, 8 Go de RAM)
 
 Installation : lancement avec Docker Compose (port 8000) ou déploiement sur K3s (port 30080), tests avec pytest, puis détection d'anomalies à partir de metrics.csv.
+
 Interfaces : API, Prometheus (9090), Grafana (3000) et Wazuh (HTTPS).
+
 Démonstrations : Kubernetes recrée un Pod supprimé, le pipeline CI/CD teste le code, Trivy analyse l'image, Wazuh détecte une modification de fichier, Grafana affiche la charge, et Isolation Forest avec Ollama détecte et explique les anomalies.
+
 Sécurité : secrets hors du dépôt, analyse des images et surveillance par Wazuh.
+
 Limites : un seul nœud K3s, un modèle dépendant des données et des explications d'Ollama seulement indicatives.
+
 Améliorations : cluster à plusieurs nœuds, gestionnaire de secrets, tableau de bord centralisé et évaluation du modèle.
