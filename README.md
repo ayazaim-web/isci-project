@@ -1,6 +1,6 @@
 # ISCI : Intelligent Secure Infrastructure
 
-une infrastructure locale qui permet de déployer une application, de la sécuriser et de surveiller son fonctionnement.
+Une infrastructure locale qui permet de déployer une application, de la sécuriser et de surveiller son fonctionnement.
 
 **Domaines :** Cloud · DevSecOps · Cybersécurité · IA / ML
 
