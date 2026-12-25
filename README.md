@@ -1,4 +1,4 @@
-# ISCI : Intelligent Secure Cloud Infrastructure
+# ISCI : Intelligent Secure Infrastructure
 
 Infrastructure cloud locale, conteneurisée, automatisée, supervisée et sécurisée, avec détection d'anomalies par Machine Learning.
 
