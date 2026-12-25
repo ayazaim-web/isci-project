@@ -1,19 +1,9 @@
 # ISCI : Intelligent Secure Infrastructure
 
-Infrastructure cloud locale, conteneurisée, automatisée, supervisée et sécurisée, avec détection d'anomalies par Machine Learning.
+une infrastructure locale qui permet de déployer une application, de la sécuriser et de surveiller son fonctionnement.
 
 **Domaines :** Cloud · DevSecOps · Cybersécurité · IA / ML
 
-## Sommaire
-
-- [Le projet en bref](#le-projet-en-bref)
-- [Architecture](#architecture)
-- [Technologies](#technologies)
-- [Structure du dépôt](#structure-du-dépôt)
-- [Installation](#installation)
-- [Démonstrations](#démonstrations)
-- [Sécurité](#sécurité)
-- [Limites et améliorations](#limites-et-améliorations)
 
 ## Le projet en bref
 
